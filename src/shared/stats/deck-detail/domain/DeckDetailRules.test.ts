@@ -76,7 +76,7 @@ describe("DeckDetailRules (Domain validation, catalog, and statistical rules)", 
 	describe("1.2 Input and Catalog validation", () => {
 		it("validates dual formats: 1109 has named catalog, 1103 has no named catalog", () => {
 			const catalog1109 = buildDeckDetailCatalog("1109");
-			expect(catalog1109.length).toBe(30);
+			expect(catalog1109.length).toBe(39);
 			expect(catalog1109[0]).toEqual({ code: "D01", nameZh: "代行天使" });
 			expect(catalog1109.some((item) => item.code === "OTHERS")).toBe(false);
 
@@ -199,7 +199,7 @@ describe("DeckDetailRules (Domain validation, catalog, and statistical rules)", 
 			expect(noSelection.kind).toBe("none");
 			if (noSelection.kind === "none") {
 				expect(noSelection.notFound).toBe(false);
-				expect(noSelection.candidates.length).toBe(30);
+				expect(noSelection.candidates.length).toBe(39);
 			}
 		});
 	});
@@ -437,8 +437,8 @@ describe("DeckDetailRules (Domain validation, catalog, and statistical rules)", 
 			];
 
 			const list = sortMatchupList(rawRows, catalog1109);
-			// 30 named types + 1 unknown row = 31 items
-			expect(list.length).toBe(31);
+			// 39 named types + 1 unknown row = 40 items
+			expect(list.length).toBe(40);
 
 			// First two have 50 matches: D01 comes before D02 because D01 < D02
 			expect(list[0].opponentCode).toBe("D01");
@@ -451,9 +451,9 @@ describe("DeckDetailRules (Domain validation, catalog, and statistical rules)", 
 			expect(list[3].matchWinRate).toBeNull();
 
 			// Unknown row is at the very end
-			expect(list[30].opponentCode).toBe(UNKNOWN_DECK_TYPE_CODE);
-			expect(list[30].opponentNameZh).toBe(UNKNOWN_DECK_TYPE_NAME_ZH);
-			expect(list[30].matches).toBe(5);
+			expect(list[39].opponentCode).toBe(UNKNOWN_DECK_TYPE_CODE);
+			expect(list[39].opponentNameZh).toBe(UNKNOWN_DECK_TYPE_NAME_ZH);
+			expect(list[39].matches).toBe(5);
 
 			// If unknown row has 0 matches, it should NOT appear
 			const rawRowsNoUnknown: DeckDetailRawMatchupRow[] = [
@@ -469,7 +469,7 @@ describe("DeckDetailRules (Domain validation, catalog, and statistical rules)", 
 				}),
 			];
 			const listNoUnknown = sortMatchupList(rawRowsNoUnknown, catalog1109);
-			expect(listNoUnknown.length).toBe(30);
+			expect(listNoUnknown.length).toBe(39);
 			expect(listNoUnknown.some((item) => item.opponentCode === UNKNOWN_DECK_TYPE_CODE)).toBe(
 				false,
 			);

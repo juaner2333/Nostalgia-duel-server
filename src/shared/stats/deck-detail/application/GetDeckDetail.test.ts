@@ -73,8 +73,8 @@ describe("GetDeckDetail UseCase (Task 3.1)", () => {
 		expect(result.period).toBe("2026H2");
 		expect(result.selected).toBeNull();
 		expect(result.notFound).toBe(false);
-		expect(result.candidates.length).toBe(30);
-		expect(result.catalog.length).toBe(30);
+		expect(result.candidates.length).toBe(39);
+		expect(result.catalog.length).toBe(39);
 		expect(result.usage).toBeNull();
 		expect(result.total).toBeNull();
 		expect(result.matchups).toEqual([]);
@@ -127,7 +127,7 @@ describe("GetDeckDetail UseCase (Task 3.1)", () => {
 		expect(result.usage?.rate).toBe(0.4);
 		expect(result.total?.matches).toBe(20);
 		expect(result.total?.opponentCode).toBe("TOTAL");
-		expect(result.matchups.length).toBe(30); // 30 named opponents (D02 has data, 29 others zero filled)
+		expect(result.matchups.length).toBe(39); // 39 named opponents (D02 has data, 38 others zero filled)
 		expect(result.topPlayers.length).toBe(1);
 		expect(result.topPlayers[0].username).toBe("TopPlayer1");
 	});
