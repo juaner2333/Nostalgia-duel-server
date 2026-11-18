@@ -13,7 +13,7 @@ export interface DeckTypeMetadata {
 }
 
 export const CLASSIFIER_VERSIONS: Record<string, string> = {
-	"1109": "1109-c9ba01c-v2",
+	"1109": "1109-c9ba01c-v5",
 	"1103": "1103-fallback-v1",
 };
 
@@ -50,7 +50,16 @@ export const DECK_TYPE_CATALOG: Record<string, readonly DeckTypeMetadata[]> = {
 		{ code: "D28", nameZh: "纯电子龙", sortOrder: 27 },
 		{ code: "D29", nameZh: "宝石骑士", sortOrder: 28 },
 		{ code: "D30", nameZh: "不死均", sortOrder: 29 },
-		{ code: "OTHERS", nameZh: "其他", sortOrder: 30 },
+		{ code: "D31", nameZh: "星圣", sortOrder: 30 },
+		{ code: "D32", nameZh: "Meta Beat", sortOrder: 31 },
+		{ code: "D33", nameZh: "异虫", sortOrder: 32 },
+		{ code: "D34", nameZh: "D-HERO", sortOrder: 33 },
+		{ code: "D35", nameZh: "纯植物同调", sortOrder: 34 },
+		{ code: "D36", nameZh: "反击天使", sortOrder: 35 },
+		{ code: "D37", nameZh: "罪", sortOrder: 36 },
+		{ code: "D38", nameZh: "岩石核成", sortOrder: 37 },
+		{ code: "D39", nameZh: "宝玉兽", sortOrder: 38 },
+		{ code: "OTHERS", nameZh: "其他", sortOrder: 39 },
 	]),
 };
 
@@ -90,6 +99,32 @@ const GEM_KNIGHT_MONSTERS = new Set<number>([
 ]);
 
 const ZOMBIE_CORE_CARDS = new Set<number>([92826944, 2204140, 63665875, 17259470, 77044671]);
+
+const CONSTELLAR_CARDS = new Set<number>([
+	14759024, 78486968, 40143123, 41269771, 78364470, 15871676, 35631584,
+]);
+
+const META_BEAT_TECH_CARDS = new Set<number>([27243130, 44947065, 81674782, 30241314]);
+
+const WORM_CORE_CARDS = new Set<number>([11722335, 47111934, 90075978, 51043243, 10026986]);
+
+const DHERO_CORE_CARDS = new Set<number>([83965310, 45809008, 17132130, 75414987, 41415555]);
+
+const PURE_PLANT_CARDS = new Set<number>([48686504, 15341821, 67441435, 11747708]);
+
+const META_BEAT_TRAPS = new Set<number>([41420027, 84749824, 29401950, 70342110, 98645731]);
+
+const COUNTER_FAIRY_MONSTERS = new Set<number>([32296881, 85399281, 24857466, 59509952, 48783998]);
+
+const COUNTER_TRAPS = new Set<number>([77538567, 49010598, 50323155, 41420027, 84749824]);
+
+const MALEFIC_MONSTERS = new Set<number>([1710476, 36521407, 24874630]);
+
+const ROCK_KOAKI_MONSTERS = new Set<number>([45041488, 49680980, 66816282]);
+
+const CRYSTAL_BEAST_CARDS = new Set<number>([
+	7093411, 34487429, 32710364, 79856792, 42880485, 60764589,
+]);
 
 export function normalizeCardCounts(
 	cards: readonly number[],
@@ -219,11 +254,11 @@ const RULES_1109: readonly RuleDefinition[] = [
 	{
 		code: "D12",
 		nameZh: "蛙帝",
-		candidateEvidence: [20663556, 12538374, 4929256, 9748752, 26205777, 73125233],
+		candidateEvidence: [12538374, 1357146, 9126351, 4929256, 9748752, 26205777, 73125233, 47297616],
 		matches: (count, total) =>
-			count(20663556) >= 1 &&
 			count(12538374) >= 1 &&
-			total([4929256, 9748752, 26205777, 51945556, 57666212, 60229110, 73125233]) >= 2,
+			(count(1357146) >= 1 || count(9126351) >= 1) &&
+			total([4929256, 9748752, 26205777, 51945556, 57666212, 60229110, 73125233, 47297616]) >= 2,
 	},
 	{
 		code: "D13",
@@ -361,6 +396,84 @@ const RULES_1109: readonly RuleDefinition[] = [
 				count(17259470) >= 1 ||
 				count(63665875) >= 1) &&
 			(total(ZOMBIE_CORE_CARDS) >= 2 || (total(ZOMBIE_CORE_CARDS) >= 1 && count(33420078) >= 1)),
+	},
+	{
+		code: "D31",
+		nameZh: "星圣",
+		candidateEvidence: Array.from(CONSTELLAR_CARDS).sort((a, b) => a - b),
+		matches: (count, total) =>
+			total(CONSTELLAR_CARDS) >= 3 || (count(78486968) >= 1 && count(14759024) >= 1),
+	},
+	{
+		code: "D32",
+		nameZh: "Meta Beat",
+		candidateEvidence: [
+			71564252,
+			42009836,
+			19642889,
+			...Array.from(META_BEAT_TECH_CARDS).sort((a, b) => a - b),
+		],
+		matches: (count, total) =>
+			count(71564252) >= 2 &&
+			((count(42009836) >= 2 && total(META_BEAT_TECH_CARDS) >= 2) ||
+				(count(19642889) >= 1 && total(META_BEAT_TRAPS) >= 2)),
+	},
+	{
+		code: "D33",
+		nameZh: "异虫",
+		candidateEvidence: Array.from(WORM_CORE_CARDS).sort((a, b) => a - b),
+		matches: (count, total) =>
+			(count(11722335) >= 1 && (count(47111934) >= 1 || count(90075978) >= 1)) ||
+			(count(90075978) >= 1 && total([11722335, 47111934, 51043243, 10026986]) >= 1) ||
+			total(WORM_CORE_CARDS) >= 3,
+	},
+	{
+		code: "D34",
+		nameZh: "D-HERO",
+		candidateEvidence: Array.from(DHERO_CORE_CARDS).sort((a, b) => a - b),
+		matches: (count, total) =>
+			(count(83965310) >= 1 &&
+				(count(45809008) >= 1 || count(17132130) >= 1 || total([40044918, 89312388]) >= 1)) ||
+			total(DHERO_CORE_CARDS) >= 3,
+	},
+	{
+		code: "D35",
+		nameZh: "纯植物同调",
+		candidateEvidence: Array.from(PURE_PLANT_CARDS).sort((a, b) => a - b),
+		matches: (_count, total, distinct) =>
+			distinct(PURE_PLANT_CARDS) >= 2 && total(PURE_PLANT_CARDS) >= 2,
+	},
+	{
+		code: "D36",
+		nameZh: "反击天使",
+		candidateEvidence: Array.from(COUNTER_FAIRY_MONSTERS).sort((a, b) => a - b),
+		matches: (count, total) =>
+			(count(32296881) >= 1 || count(85399281) >= 1 || count(24857466) >= 1) &&
+			total(COUNTER_FAIRY_MONSTERS) >= 2 &&
+			total(COUNTER_TRAPS) >= 2,
+	},
+	{
+		code: "D37",
+		nameZh: "罪",
+		candidateEvidence: Array.from(MALEFIC_MONSTERS).sort((a, b) => a - b),
+		matches: (count, total) =>
+			(count(1710476) >= 1 || count(36521407) >= 1) &&
+			(count(82732705) >= 1 || count(73628505) >= 1 || total(MALEFIC_MONSTERS) >= 2),
+	},
+	{
+		code: "D38",
+		nameZh: "岩石核成",
+		candidateEvidence: Array.from(ROCK_KOAKI_MONSTERS).sort((a, b) => a - b),
+		matches: (count, total, distinct) =>
+			(distinct(ROCK_KOAKI_MONSTERS) >= 2 && total(ROCK_KOAKI_MONSTERS) >= 3) ||
+			(total(ROCK_KOAKI_MONSTERS) >= 2 && (count(86780027) >= 1 || count(47606319) >= 1)),
+	},
+	{
+		code: "D39",
+		nameZh: "宝玉兽",
+		candidateEvidence: Array.from(CRYSTAL_BEAST_CARDS).sort((a, b) => a - b),
+		matches: (count, total) =>
+			count(7093411) >= 1 && count(34487429) >= 1 && total(CRYSTAL_BEAST_CARDS) >= 3,
 	},
 	{
 		code: "D10",

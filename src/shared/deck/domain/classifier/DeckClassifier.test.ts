@@ -60,7 +60,7 @@ describe("DeckClassifier (1109 & 1103)", () => {
 		蛙帝: {
 			code: "D12",
 			nameZh: "蛙帝",
-			main: [20663556, 12538374, 9748752, 73125233],
+			main: [12538374, 1357146, 9748752, 73125233],
 		},
 		废铁: {
 			code: "D13",
@@ -157,9 +157,54 @@ describe("DeckClassifier (1109 & 1103)", () => {
 			nameZh: "不死均",
 			main: [92826944, 2204140, 63665875],
 		},
+		星圣: {
+			code: "D31",
+			nameZh: "星圣",
+			main: [78486968, 14759024, 40143123],
+		},
+		"Meta Beat": {
+			code: "D32",
+			nameZh: "Meta Beat",
+			main: [71564252, 71564252, 42009836, 42009836, 27243130, 27243130],
+		},
+		异虫: {
+			code: "D33",
+			nameZh: "异虫",
+			main: [11722335, 47111934, 90075978],
+		},
+		"D-HERO": {
+			code: "D34",
+			nameZh: "D-HERO",
+			main: [83965310, 45809008, 40044918],
+		},
+		纯植物同调: {
+			code: "D35",
+			nameZh: "纯植物同调",
+			main: [48686504, 15341821, 67441435],
+		},
+		反击天使: {
+			code: "D36",
+			nameZh: "反击天使",
+			main: [32296881, 85399281, 41420027, 84749824],
+		},
+		罪: {
+			code: "D37",
+			nameZh: "罪",
+			main: [1710476, 82732705],
+		},
+		岩石核成: {
+			code: "D38",
+			nameZh: "岩石核成",
+			main: [45041488, 49680980, 66816282],
+		},
+		宝玉兽: {
+			code: "D39",
+			nameZh: "宝玉兽",
+			main: [7093411, 34487429, 32710364],
+		},
 	};
 
-	it("classifies all 30 supported categories for 1109", () => {
+	it("classifies all 39 supported categories for 1109", () => {
 		for (const [categoryName, sample] of Object.entries(SAMPLES_1109)) {
 			const result = classifyDeck("1109", sample.main);
 			expect(result.deckTypeCode).toBe(sample.code);
@@ -221,13 +266,30 @@ describe("DeckClassifier (1109 & 1103)", () => {
 		expect(result.evidence).toEqual([]);
 	});
 
+	it("classifies Meta Beat using Koa'ki Meiru Drago variant", () => {
+		// Thunder King x2, Koa'ki Meiru Drago x1, Solemn Judgment x1, Solemn Warning x1
+		const deck = [71564252, 71564252, 19642889, 41420027, 84749824];
+		const result = classifyDeck("1109", deck);
+		expect(result.deckTypeCode).toBe("D32");
+		expect(result.deckTypeNameZh).toBe("Meta Beat");
+	});
+
 	it("provides catalog metadata consistent with deck_types seed", () => {
 		const catalog1109 = DECK_TYPE_CATALOG["1109"];
-		expect(catalog1109).toHaveLength(31);
+		expect(catalog1109).toHaveLength(40);
 		expect(catalog1109[0]).toEqual({ code: "D01", nameZh: "代行天使", sortOrder: 0 });
 		expect(catalog1109[24]).toEqual({ code: "D25", nameZh: "水泡英雄", sortOrder: 24 });
 		expect(catalog1109[29]).toEqual({ code: "D30", nameZh: "不死均", sortOrder: 29 });
-		expect(catalog1109[30]).toEqual({ code: "OTHERS", nameZh: "其他", sortOrder: 30 });
+		expect(catalog1109[30]).toEqual({ code: "D31", nameZh: "星圣", sortOrder: 30 });
+		expect(catalog1109[31]).toEqual({ code: "D32", nameZh: "Meta Beat", sortOrder: 31 });
+		expect(catalog1109[32]).toEqual({ code: "D33", nameZh: "异虫", sortOrder: 32 });
+		expect(catalog1109[33]).toEqual({ code: "D34", nameZh: "D-HERO", sortOrder: 33 });
+		expect(catalog1109[34]).toEqual({ code: "D35", nameZh: "纯植物同调", sortOrder: 34 });
+		expect(catalog1109[35]).toEqual({ code: "D36", nameZh: "反击天使", sortOrder: 35 });
+		expect(catalog1109[36]).toEqual({ code: "D37", nameZh: "罪", sortOrder: 36 });
+		expect(catalog1109[37]).toEqual({ code: "D38", nameZh: "岩石核成", sortOrder: 37 });
+		expect(catalog1109[38]).toEqual({ code: "D39", nameZh: "宝玉兽", sortOrder: 38 });
+		expect(catalog1109[39]).toEqual({ code: "OTHERS", nameZh: "其他", sortOrder: 39 });
 
 		const catalog1103 = DECK_TYPE_CATALOG["1103"];
 		expect(catalog1103).toHaveLength(1);
